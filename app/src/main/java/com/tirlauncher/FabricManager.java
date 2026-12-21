@@ -1,4 +1,3 @@
-
 package com.tirlauncher;
 
 import android.content.Context;
