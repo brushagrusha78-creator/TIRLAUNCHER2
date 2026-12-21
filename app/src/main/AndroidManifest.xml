@@ -10,7 +10,7 @@ android:roundIcon="@drawable/ic_launcher"
         android:supportsRtl="true">
 
         <activity
-            android:name=".SettingsActivity"
+            android:name=".LauncherActivity"
             android:exported="false" />
 
         <activity
