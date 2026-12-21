@@ -10,8 +10,8 @@ import android.graphics.drawable.GradientDrawable;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.View;
 import android.widget.*;
-
 public class LauncherActivity extends Activity {
 
     int bg = Color.rgb(25, 25, 25);
