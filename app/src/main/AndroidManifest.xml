@@ -15,3 +15,6 @@
         </activity>
     </application>
 </manifest>
+<activity 
+android:name=".SettingsActivity"
+    android:exported="false" />
