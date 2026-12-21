@@ -76,6 +76,7 @@ public class LauncherActivity extends Activity {
 
         addButton("ИГРАТЬ");
         addButton("НАСТРОЙКИ");
+        setContentView(layout);
     }
 
     private void addButton(String text) {
