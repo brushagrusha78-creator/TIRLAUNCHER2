@@ -65,7 +65,7 @@ public class MainActivity extends Activity {
         );
 
         LinearLayout.LayoutParams params =
-            new LinearLayout.LayoutParams(-1, 75);
+            new LinearLayout.LayoutParams(280, 75);
 
         params.setMargins(0,7,0,7);
         layout.addView(button, params);
