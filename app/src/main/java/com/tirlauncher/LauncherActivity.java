@@ -7,21 +7,38 @@ import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
 
 public class LauncherActivity extends Activity {
 
-    LinearLayout root;
+    int bg = Color.rgb(25, 25, 25);
+    int panel = Color.rgb(43, 43, 43);
+    int red = Color.rgb(190, 35, 35);
+    int white = Color.WHITE;
+
     SharedPreferences prefs;
     EditText nick;
-    TextView ramValue;
+    TextView ramText;
+
     int ram = 2048;
 
-    int bg = Color.rgb(45,45,45);
-    int panel = Color.rgb(65,65,65);
-    int white = Color.WHITE;
+    String[] versions = {
+        "1.8.9", "1.9", "1.9.4", "1.10.2",
+        "1.11.2", "1.12.2", "1.13.2",
+        "1.14.4", "1.15.2", "1.16.5",
+        "1.17.1", "1.18.2", "1.19.4",
+        "1.20.1", "1.20.4", "1.20.6",
+        "1.21", "1.21.1", "1.21.4",
+        "1.21.5", "1.21.8", "1.21.11"
+    };
+
+    String[] cores = {
+        "Vanilla", "Fabric", "Forge", "OptiFine"
+    };
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,141 +50,206 @@ public class LauncherActivity extends Activity {
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(Color.BLACK);
 
-        root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(18,18,18,12);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.HORIZONTAL);
+        root.setPadding(18, 12, 18, 12);
         root.setBackgroundColor(bg);
 
-        ScrollView scroll = new ScrollView(this);
-        LinearLayout page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
+        // ЛЕВАЯ ЧАСТЬ
 
-        TextView header = text("TIRLAUNCHER", 27, true);
-        page.addView(header);
+        LinearLayout left = new LinearLayout(this);
+        left.setOrientation(LinearLayout.VERTICAL);
+        left.setGravity(Gravity.CENTER);
+        left.setPadding(15, 10, 15, 10);
+        left.setBackground(shape(panel, 22));
 
-        TextView sub = text("JAVA EDITION • NEZOR", 13, false);
-        page.addView(sub);
+        TextView brand = text("TIRLAUNCHER", 24, true);
+        brand.setGravity(Gravity.CENTER);
+        left.addView(brand);
 
-        space(page,20);
-
-        LinearLayout hero = card();
-        hero.setPadding(18,22,18,22);
-
-        TextView logo = text("NEZOR", 43, true);
+        TextView logo = text("NEZOR", 48, true);
+        logo.setTextColor(red);
         logo.setGravity(Gravity.CENTER);
-        hero.addView(logo);
+        left.addView(logo);
 
-        TextView edition = text("MINECRAFT JAVA EDITION", 13, false);
+        TextView edition = text("MINECRAFT JAVA EDITION", 12, true);
         edition.setGravity(Gravity.CENTER);
-        hero.addView(edition);
+        left.addView(edition);
 
-        space(hero,18);
+        View gap = new View(this);
+        left.addView(gap, new LinearLayout.LayoutParams(1, 15));
 
-        Button play = button("ИГРАТЬ");
-        hero.addView(play);
+        nick = new EditText(this);
+        nick.setSingleLine(true);
+        nick.setTextSize(15);
+        nick.setTextColor(white);
+        nick.setHintTextColor(Color.LTGRAY);
+        nick.setHint("ТВОЙ ИГРОВОЙ НИК");
+        nick.setPadding(12, 5, 12, 5);
+        nick.setBackground(shape(Color.rgb(65,65,65), 10));
+        nick.setText(prefs.getString("nick", ""));
+
+        left.addView(nick, new LinearLayout.LayoutParams(
+            -1, 48
+        ));
+
+        nick.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(
+                CharSequence s, int start, int count, int after) {}
+
+            public void onTextChanged(
+                CharSequence s, int start, int before, int count) {
+                prefs.edit().putString("nick", s.toString()).apply();
+            }
+
+            public void afterTextChanged(Editable e) {}
+        });
+
+        View gap2 = new View(this);
+        left.addView(gap2, new LinearLayout.LayoutParams(1, 12));
+
+        Button play = button("ИГРАТЬ", red);
+        left.addView(play, new LinearLayout.LayoutParams(
+            -1, 58
+        ));
 
         play.setOnClickListener(v -> {
-            prefs.edit()
-                .putString("nick", nick.getText().toString())
-                .apply();
-
             startActivity(new Intent(
-                LauncherActivity.this, MainActivity.class
+                LauncherActivity.this,
+                LoadingActivity.class
             ));
         });
 
-        page.addView(hero);
+        // ПРАВАЯ ЧАСТЬ
 
-        space(page,18);
+        LinearLayout right = new LinearLayout(this);
+        right.setOrientation(LinearLayout.VERTICAL);
+        right.setPadding(16, 5, 5, 5);
 
-        page.addView(text("АККАУНТ",20,true));
+        TextView settingsTitle = text("НАСТРОЙКА ЗАПУСКА", 21, true);
+        right.addView(settingsTitle);
 
-        LinearLayout account = card();
-        nick = new EditText(this);
-        nick.setSingleLine(true);
-        nick.setTextColor(white);
-        nick.setHintTextColor(Color.LTGRAY);
-        nick.setHint("Твой игровой ник");
-        nick.setText(prefs.getString("nick",""));
-        account.addView(nick);
+        TextView versionTitle = text("ВЕРСИЯ MINECRAFT", 13, true);
+        versionTitle.setPadding(0, 10, 0, 4);
+        right.addView(versionTitle);
 
-        Button save = button("СОХРАНИТЬ НИК");
-        account.addView(save);
+        Spinner versionSpinner = spinner(versions);
+        right.addView(versionSpinner,
+            new LinearLayout.LayoutParams(-1, 45));
 
-        save.setOnClickListener(v ->
-            prefs.edit().putString(
-                "nick", nick.getText().toString()
-            ).apply()
+        versionSpinner.setSelection(
+            Math.max(0, indexOf(
+                versions,
+                prefs.getString("version", "1.21.1")
+            ))
         );
 
-        page.addView(account);
+        versionSpinner.setOnItemSelectedListener(
+            new AdapterView.OnItemSelectedListener() {
+                public void onItemSelected(
+                    AdapterView<?> p, View v, int position, long id) {
+                    prefs.edit().putString(
+                        "version", versions[position]
+                    ).apply();
+                }
 
-        space(page,18);
+                public void onNothingSelected(AdapterView<?> p) {}
+            }
+        );
 
-        page.addView(text("ОПЕРАТИВНАЯ ПАМЯТЬ",20,true));
+        TextView coreTitle = text("ЯДРО ИГРЫ", 13, true);
+        coreTitle.setPadding(0, 8, 0, 4);
+        right.addView(coreTitle);
 
-        LinearLayout memory = card();
+        Spinner coreSpinner = spinner(cores);
+        right.addView(coreSpinner,
+            new LinearLayout.LayoutParams(-1, 45));
 
-        ramValue = text(ram + " MB",18,true);
-        memory.addView(ramValue);
+        coreSpinner.setSelection(
+            Math.max(0, indexOf(
+                cores,
+                prefs.getString("core", "Vanilla")
+            ))
+        );
 
-        SeekBar seek = new SeekBar(this);
-        seek.setMax(6144);
-        seek.setProgress(ram);
-        memory.addView(seek);
+        coreSpinner.setOnItemSelectedListener(
+            new AdapterView.OnItemSelectedListener() {
+                public void onItemSelected(
+                    AdapterView<?> p, View v, int position, long id) {
+                    prefs.edit().putString(
+                        "core", cores[position]
+                    ).apply();
+                }
 
-        seek.setOnSeekBarChangeListener(
+                public void onNothingSelected(AdapterView<?> p) {}
+            }
+        );
+
+        TextView memoryTitle = text("ОПЕРАТИВНАЯ ПАМЯТЬ", 13, true);
+        memoryTitle.setPadding(0, 8, 0, 2);
+        right.addView(memoryTitle);
+
+        ramText = text(ram + " MB", 16, true);
+        right.addView(ramText);
+
+        SeekBar memory = new SeekBar(this);
+        memory.setMax(6144);
+        memory.setProgress(Math.max(512, ram));
+        memory.setProgressTintList(
+            android.content.res.ColorStateList.valueOf(red)
+        );
+
+        right.addView(memory,
+            new LinearLayout.LayoutParams(-1, 35));
+
+        memory.setOnSeekBarChangeListener(
             new SeekBar.OnSeekBarChangeListener() {
                 public void onProgressChanged(
-                    SeekBar s, int p, boolean user) {
-                    ram = Math.max(512,p);
-                    ramValue.setText(ram + " MB");
-                    if(user) prefs.edit().putInt("ram",ram).apply();
+                    SeekBar s, int progress, boolean user) {
+                    ram = Math.max(512, progress);
+                    ramText.setText(ram + " MB");
+
+                    if (user) {
+                        prefs.edit().putInt("ram", ram).apply();
+                    }
                 }
+
                 public void onStartTrackingTouch(SeekBar s) {}
                 public void onStopTrackingTouch(SeekBar s) {}
             }
         );
 
-        page.addView(memory);
+        Button launcherSettings = button("НАСТРОЙКИ ЛАУНЧЕРА",
+            Color.rgb(65,65,65));
 
-        space(page,18);
+        right.addView(launcherSettings,
+            new LinearLayout.LayoutParams(-1, 45));
 
-        page.addView(text("ВЕРСИЯ ИГРЫ",20,true));
-
-        LinearLayout version = card();
-        TextView versionName = text(
-            "Minecraft Java • Выбор версии появится позже",
-            15,false
-        );
-        version.addView(versionName);
-        page.addView(version);
-
-        space(page,18);
-
-        Button settings = button("НАСТРОЙКИ ЛАУНЧЕРА");
-        page.addView(settings);
-
-        settings.setOnClickListener(v ->
+        launcherSettings.setOnClickListener(v ->
             startActivity(new Intent(
-                LauncherActivity.this, SettingsActivity.class
+                LauncherActivity.this,
+                SettingsActivity.class
             ))
         );
 
-        scroll.addView(page);
-        root.addView(scroll, new LinearLayout.LayoutParams(
-            -1,0,1
+        root.addView(left, new LinearLayout.LayoutParams(
+            0, -1, 4
         ));
 
-        TextView footer = text(
-            "ГЛАВНАЯ       АККАУНТ       НАСТРОЙКИ",
-            13,true
-        );
-        footer.setGravity(Gravity.CENTER);
-        footer.setPadding(0,16,0,10);
-        root.addView(footer);
+        LinearLayout.LayoutParams rightParams =
+            new LinearLayout.LayoutParams(0, -1, 6);
+        rightParams.leftMargin = 15;
+
+        root.addView(right, rightParams);
 
         setContentView(root);
+    }
+
+    int indexOf(String[] array, String value) {
+        for (int i = 0; i < array.length; i++) {
+            if (array[i].equals(value)) return i;
+        }
+        return 0;
     }
 
     TextView text(String value, int size, boolean bold) {
@@ -175,26 +257,40 @@ public class LauncherActivity extends Activity {
         t.setText(value);
         t.setTextSize(size);
         t.setTextColor(white);
-        if(bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+
+        if (bold) {
+            t.setTypeface(Typeface.DEFAULT_BOLD);
+        }
+
         return t;
     }
 
-    LinearLayout card() {
-        LinearLayout c = new LinearLayout(this);
-        c.setOrientation(LinearLayout.VERTICAL);
-        c.setPadding(15,15,15,15);
-        c.setBackground(shape(panel,18));
-        return c;
-    }
-
-    Button button(String value) {
+    Button button(String value, int color) {
         Button b = new Button(this);
         b.setText(value);
         b.setTextColor(white);
-        b.setTextSize(16);
+        b.setTextSize(15);
         b.setTypeface(Typeface.DEFAULT_BOLD);
-        b.setBackground(shape(Color.BLACK,14));
+        b.setBackground(shape(color, 12));
         return b;
+    }
+
+    Spinner spinner(String[] items) {
+        Spinner s = new Spinner(this);
+
+        ArrayAdapter<String> adapter =
+            new ArrayAdapter<String>(
+                this,
+                android.R.layout.simple_spinner_item,
+                items
+            );
+
+        adapter.setDropDownViewResource(
+            android.R.layout.simple_spinner_dropdown_item
+        );
+
+        s.setAdapter(adapter);
+        return s;
     }
 
     GradientDrawable shape(int color, int radius) {
@@ -202,10 +298,5 @@ public class LauncherActivity extends Activity {
         d.setColor(color);
         d.setCornerRadius(radius);
         return d;
-    }
-
-    void space(LinearLayout l, int height) {
-        View v = new View(this);
-        l.addView(v,new LinearLayout.LayoutParams(1,height));
     }
 }
