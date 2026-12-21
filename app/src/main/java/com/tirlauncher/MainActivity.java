@@ -1,6 +1,7 @@
 package com.tirlauncher;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -44,17 +45,25 @@ public class MainActivity extends Activity {
 
         addMenuButton("Одиночная игра");
         addMenuButton("Сетевая игра");
-        addMenuButton("Настройки");
-        addMenuButton("Выйти");
+
+        Button settings = addMenuButton("Настройки");
+        settings.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, SettingsActivity.class);
+            startActivity(intent);
+        });
+
+        Button exit = addMenuButton("Выйти");
+        exit.setOnClickListener(v -> finish());
 
         setContentView(layout);
     }
 
-    private void addMenuButton(String text) {
+    private Button addMenuButton(String text) {
         Button button = new Button(this);
         button.setText(text);
         button.setTextColor(Color.WHITE);
         button.setTextSize(16);
+
         button.setBackgroundTintList(
             android.content.res.ColorStateList.valueOf(
                 Color.rgb(65,65,65)
@@ -69,5 +78,7 @@ public class MainActivity extends Activity {
 
         params.setMargins(0,8,0,8);
         layout.addView(button,params);
+
+        return button;
     }
 }
