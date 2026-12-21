@@ -4,12 +4,10 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.graphics.Color;
 import android.graphics.Typeface;
-import android.graphics.Paint;
 import android.view.Gravity;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Button;
-import android.view.View;
 
 public class MainActivity extends Activity {
 
@@ -25,29 +23,29 @@ public class MainActivity extends Activity {
         layout = new LinearLayout(this);
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setGravity(Gravity.CENTER);
-        layout.setPadding(25,25,25,25);
+        layout.setPadding(25,20,25,20);
         layout.setBackgroundColor(Color.rgb(105,105,105));
 
         TextView logo = new TextView(this);
         logo.setText("NEZOR");
-        logo.setTextSize(55);
+        logo.setTextSize(58);
         logo.setTextColor(Color.rgb(105,105,105));
         logo.setGravity(Gravity.CENTER);
         logo.setTypeface(Typeface.DEFAULT_BOLD);
-
         logo.setShadowLayer(2, 0, 0, Color.WHITE);
 
         layout.addView(logo);
 
         TextView subtitle = new TextView(this);
         subtitle.setText("TIRLAUNCHER");
-        subtitle.setTextSize(17);
+        subtitle.setTextSize(19);
         subtitle.setTextColor(Color.WHITE);
         subtitle.setGravity(Gravity.CENTER);
 
         layout.addView(subtitle);
 
-        addButton("ИГРАТЬ");
+        addButton("ОДИНОЧНАЯ ИГРА");
+        addButton("СЕТЕВАЯ ИГРА");
         addButton("АККАУНТ");
         addButton("НАСТРОЙКИ");
         addButton("ВЫЙТИ");
@@ -59,16 +57,17 @@ public class MainActivity extends Activity {
         Button button = new Button(this);
         button.setText(text);
         button.setTextColor(Color.WHITE);
-        button.setTextSize(16);
+        button.setTextSize(18);
+        button.setTypeface(Typeface.DEFAULT_BOLD);
 
         button.setBackgroundTintList(
             android.content.res.ColorStateList.valueOf(Color.BLACK)
         );
 
         LinearLayout.LayoutParams params =
-            new LinearLayout.LayoutParams(-1, 60);
+            new LinearLayout.LayoutParams(-1, 75);
 
-        params.setMargins(0,8,0,8);
+        params.setMargins(0,7,0,7);
         layout.addView(button, params);
     }
 }
