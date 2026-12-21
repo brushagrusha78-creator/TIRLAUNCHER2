@@ -12,6 +12,7 @@ import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.*;
+
 public class LauncherActivity extends Activity {
 
     int bg = Color.rgb(25, 25, 25);
@@ -64,7 +65,7 @@ public class LauncherActivity extends Activity {
         brand.setGravity(Gravity.CENTER);
         left.addView(brand);
 
-        TextView logo = text("NEZOR", 48, true);
+        TextView logo = text("TIRCRAFT", 48, true);
         logo.setTextColor(red);
         logo.setGravity(Gravity.CENTER);
         left.addView(logo);
@@ -126,12 +127,12 @@ public class LauncherActivity extends Activity {
         right.addView(versionSpinner, new LinearLayout.LayoutParams(-1, 45));
 
         versionSpinner.setSelection(Math.max(0, indexOf(
-            versions, prefs.getString("version", "1.21.1")
+            versions, prefs.getString("version", "1.21.4")
         )));
 
         versionSpinner.setOnItemSelectedListener(
             new AdapterView.OnItemSelectedListener() {
-                public void onItemSelected(AdapterView<?> p, android.view.View v, int position, long id) {
+                public void onItemSelected(AdapterView<?> p, View v, int position, long id) {
                     prefs.edit().putString("version", versions[position]).apply();
                 }
 
@@ -147,12 +148,12 @@ public class LauncherActivity extends Activity {
         right.addView(coreSpinner, new LinearLayout.LayoutParams(-1, 45));
 
         coreSpinner.setSelection(Math.max(0, indexOf(
-            cores, prefs.getString("core", "Vanilla")
+            cores, prefs.getString("core", "Fabric")
         )));
 
         coreSpinner.setOnItemSelectedListener(
             new AdapterView.OnItemSelectedListener() {
-                public void onItemSelected(AdapterView<?> p, android.view.View v, int position, long id) {
+                public void onItemSelected(AdapterView<?> p, View v, int position, long id) {
                     prefs.edit().putString("core", cores[position]).apply();
                 }
 
@@ -192,9 +193,28 @@ public class LauncherActivity extends Activity {
             }
         );
 
-        Button launcherSettings = button("НАСТРОЙКИ ЛАУНЧЕРА", Color.rgb(65,65,65));
+        Button install = button(
+            "УСТАНОВИТЬ MINECRAFT",
+            red
+        );
 
-        right.addView(launcherSettings, new LinearLayout.LayoutParams(-1, 45));
+        right.addView(install,
+            new LinearLayout.LayoutParams(-1, 48));
+
+        install.setOnClickListener(v -> {
+            startActivity(new Intent(
+                LauncherActivity.this,
+                MinecraftInstallActivity.class
+            ));
+        });
+
+        Button launcherSettings = button(
+            "НАСТРОЙКИ ЛАУНЧЕРА",
+            Color.rgb(65,65,65)
+        );
+
+        right.addView(launcherSettings,
+            new LinearLayout.LayoutParams(-1, 45));
 
         launcherSettings.setOnClickListener(v ->
             startActivity(new Intent(
@@ -238,7 +258,7 @@ public class LauncherActivity extends Activity {
         Button b = new Button(this);
         b.setText(value);
         b.setTextColor(white);
-        b.setTextSize(15);
+        b.setTextSize(13);
         b.setTypeface(Typeface.DEFAULT_BOLD);
         b.setBackground(shape(color, 12));
         return b;
@@ -247,7 +267,7 @@ public class LauncherActivity extends Activity {
     Spinner spinner(String[] items) {
         Spinner s = new Spinner(this);
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<String>(
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(
             this,
             android.R.layout.simple_spinner_item,
             items
