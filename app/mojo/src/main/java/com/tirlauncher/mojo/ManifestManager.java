@@ -1,3 +1,4 @@
+
 package com.tirlauncher.mojo;
 
 import com.google.gson.Gson;
