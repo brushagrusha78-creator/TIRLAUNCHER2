@@ -1,9 +1,11 @@
+
 package com.tirlauncher.mojo;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 
 public class HttpClient {
 
@@ -16,6 +18,7 @@ public class HttpClient {
         connection.setRequestMethod("GET");
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(15000);
+        connection.setRequestProperty("Accept", "application/json");
 
         try {
             int responseCode = connection.getResponseCode();
@@ -24,18 +27,21 @@ public class HttpClient {
                 throw new Exception("HTTP error: " + responseCode);
             }
 
-            BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(connection.getInputStream())
-            );
-
             StringBuilder result = new StringBuilder();
-            String line;
 
-            while ((line = reader.readLine()) != null) {
-                result.append(line);
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(
+                            connection.getInputStream(),
+                            StandardCharsets.UTF_8
+                    ))) {
+
+                String line;
+
+                while ((line = reader.readLine()) != null) {
+                    result.append(line);
+                }
             }
 
-            reader.close();
             return result.toString();
 
         } finally {
