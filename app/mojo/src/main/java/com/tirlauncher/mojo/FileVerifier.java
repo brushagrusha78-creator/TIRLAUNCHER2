@@ -1,4 +1,4 @@
-com.tirlauncher.mojo;
+package com.tirlauncher.mojo;
 
 import java.io.File;
 import java.io.FileInputStream;
