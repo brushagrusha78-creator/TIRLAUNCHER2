@@ -1,3 +1,4 @@
+
 package com.tirlauncher.mojo;
 
 public class VersionInstaller {
@@ -13,6 +14,10 @@ public class VersionInstaller {
     }
 
     public boolean isVersionAvailable(String version) throws Exception {
+        if (version == null || version.isEmpty()) {
+            return false;
+        }
+
         VersionManifest manifest = getAvailableVersions();
 
         if (manifest == null || manifest.getVersions() == null) {
@@ -20,7 +25,7 @@ public class VersionInstaller {
         }
 
         for (VersionManifest.VersionEntry entry : manifest.getVersions()) {
-            if (version.equals(entry.getId())) {
+            if (entry != null && version.equals(entry.getId())) {
                 return true;
             }
         }
