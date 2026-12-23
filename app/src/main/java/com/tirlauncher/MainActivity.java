@@ -15,53 +15,54 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
-    private final int purple = Color.rgb(145, 65, 255);
-    private final int dark = Color.rgb(18, 12, 30);
+    private final int dark = Color.rgb(15, 15, 18);
+    private final int gray = Color.rgb(65, 65, 72);
+    private final int light = Color.rgb(210, 210, 215);
 
-    private LinearLayout root;
     private LinearLayout menu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        getWindow().setStatusBarColor(Color.rgb(25, 15, 40));
+        getWindow().setStatusBarColor(dark);
         getWindow().setNavigationBarColor(dark);
 
-        root = new LinearLayout(this);
+        LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.HORIZONTAL);
         root.setGravity(Gravity.CENTER_VERTICAL);
-        root.setPadding(35, 20, 35, 20);
+        root.setPadding(25, 15, 25, 15);
 
-        GradientDrawable bg = new GradientDrawable(
+        GradientDrawable background = new GradientDrawable(
             GradientDrawable.Orientation.TL_BR,
             new int[] {
-                Color.rgb(55, 20, 100),
+                Color.rgb(45, 45, 50),
                 dark,
-                Color.rgb(25, 10, 45)
+                Color.rgb(25, 25, 29)
             }
         );
-        root.setBackground(bg);
+        root.setBackground(background);
 
         LinearLayout left = new LinearLayout(this);
         left.setOrientation(LinearLayout.VERTICAL);
         left.setGravity(Gravity.CENTER);
         left.setLayoutParams(new LinearLayout.LayoutParams(
-            0, LinearLayout.LayoutParams.MATCH_PARENT, 1
+            0,
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            1.1f
         ));
 
         TextView logo = new TextView(this);
         logo.setText("T");
-        logo.setTextSize(115);
-        logo.setTextColor(Color.WHITE);
-        logo.setGravity(Gravity.CENTER);
+        logo.setTextSize(170);
+        logo.setTextColor(Color.argb(45, 255, 255, 255));
         logo.setTypeface(Typeface.DEFAULT_BOLD);
-        logo.setShadowLayer(25, 0, 0, purple);
+        logo.setGravity(Gravity.CENTER);
         left.addView(logo);
 
         TextView title = new TextView(this);
         title.setText("TIRLAUNCHER");
-        title.setTextSize(25);
+        title.setTextSize(27);
         title.setTextColor(Color.WHITE);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setGravity(Gravity.CENTER);
@@ -70,22 +71,9 @@ public class MainActivity extends Activity {
         TextView subtitle = new TextView(this);
         subtitle.setText("MINECRAFT JAVA EDITION");
         subtitle.setTextSize(11);
-        subtitle.setTextColor(Color.LTGRAY);
+        subtitle.setTextColor(light);
         subtitle.setGravity(Gravity.CENTER);
         left.addView(subtitle);
-
-        TextView version = new TextView(this);
-        version.setText("TIRLAUNCHER  •  v1.1");
-        version.setTextColor(Color.LTGRAY);
-        version.setTextSize(11);
-        version.setGravity(Gravity.CENTER);
-
-        LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT,
-            LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-        vp.topMargin = 25;
-        left.addView(version, vp);
 
         root.addView(left);
 
@@ -93,7 +81,9 @@ public class MainActivity extends Activity {
         menu.setOrientation(LinearLayout.VERTICAL);
         menu.setGravity(Gravity.CENTER);
         menu.setLayoutParams(new LinearLayout.LayoutParams(
-            0, LinearLayout.LayoutParams.MATCH_PARENT, 1.2f
+            0,
+            LinearLayout.LayoutParams.MATCH_PARENT,
+            1.2f
         ));
 
         addButton("▶   ИГРАТЬ");
@@ -109,6 +99,7 @@ public class MainActivity extends Activity {
 
     private void addButton(final String text) {
         Button button = new Button(this);
+
         button.setText(text);
         button.setTextColor(Color.WHITE);
         button.setTextSize(15);
@@ -116,16 +107,19 @@ public class MainActivity extends Activity {
         button.setAllCaps(false);
 
         GradientDrawable shape = new GradientDrawable();
-        shape.setColor(Color.rgb(75, 35, 115));
-        shape.setCornerRadius(22);
-        shape.setStroke(2, purple);
+        shape.setColor(gray);
+        shape.setCornerRadius(18);
+        shape.setStroke(2, Color.rgb(105, 105, 115));
+
         button.setBackground(shape);
 
         LinearLayout.LayoutParams params =
             new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 58
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                52
             );
-        params.setMargins(12, 6, 12, 6);
+
+        params.setMargins(12, 5, 12, 5);
 
         menu.addView(button, params);
 
