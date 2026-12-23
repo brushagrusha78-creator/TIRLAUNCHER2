@@ -15,11 +15,11 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
 
-    int purple = Color.rgb(145, 65, 255);
-    int dark = Color.rgb(18, 12, 30);
+    private final int purple = Color.rgb(145, 65, 255);
+    private final int dark = Color.rgb(18, 12, 30);
 
-    LinearLayout root;
-    LinearLayout menu;
+    private LinearLayout root;
+    private LinearLayout menu;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,6 +79,7 @@ public class MainActivity extends Activity {
         version.setTextColor(Color.LTGRAY);
         version.setTextSize(11);
         version.setGravity(Gravity.CENTER);
+
         LinearLayout.LayoutParams vp = new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
